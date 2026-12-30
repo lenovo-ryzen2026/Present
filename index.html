@@ -1,0 +1,697 @@
+<!DOCTYPE >
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para el amol de mi vida ❤️</title>
+<style>
+  :root{
+    --rosa-suave:#ffe3ec;
+    --rosa-medio:#ffb6c9;
+    --rosa-fuerte:#ff6f91;
+    --rojo:#e63950;
+    --dorado:#f2c14e;
+    --blanco:#fffaf9;
+    --texto:#4a2c34;
+  }
+
+  *{ box-sizing:border-box; margin:0; padding:0; }
+
+  html,body{
+    height:100%;
+    width:100%;
+    overflow-x:hidden;
+    font-family:'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+    color:var(--texto);
+    background: linear-gradient(160deg, #fff0f4 0%, #ffe0ea 35%, #ffd3e1 70%, #ffc6d9 100%);
+  }
+
+  body{
+    position:relative;
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:flex-start;
+    padding:60px 20px 100px;
+    text-align:center;
+  }
+
+  /* ---------- FONDO: estrellas, destellos, partículas ---------- */
+  #fondo-canvas{
+    position:fixed;
+    top:0; left:0;
+    width:100%; height:100%;
+    z-index:0;
+    pointer-events:none;
+  }
+
+  .estrella{
+    position:fixed;
+    background:var(--dorado);
+    border-radius:50%;
+    opacity:.7;
+    pointer-events:none;
+    z-index:0;
+    animation:parpadeo 3s ease-in-out infinite;
+  }
+
+  @keyframes parpadeo{
+    0%,100%{opacity:.15;}
+    50%{opacity:.9;}
+  }
+
+  .corazon-flotante{
+    position:fixed;
+    bottom:-10%;
+    font-size:20px;
+    color:var(--rosa-fuerte);
+    opacity:.75;
+    pointer-events:none;
+    z-index:0;
+    animation-name:flotar;
+    animation-timing-function:ease-in-out;
+    animation-iteration-count:infinite;
+    user-select:none;
+  }
+
+  @keyframes flotar{
+    0%{ transform:translateY(0) translateX(0) rotate(0deg); opacity:0; }
+    10%{ opacity:.8; }
+    50%{ transform:translateY(-55vh) translateX(20px) rotate(15deg); }
+    90%{ opacity:.6; }
+    100%{ transform:translateY(-110vh) translateX(-15px) rotate(-10deg); opacity:0; }
+  }
+
+  /* ---------- CONTENIDO PRINCIPAL ---------- */
+  .contenido{
+    position:relative;
+    z-index:2;
+    width:100%;
+    max-width:720px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+  }
+
+  .titulo-principal{
+    font-family:'Georgia', 'Times New Roman', serif;
+    font-size:clamp(28px, 6vw, 48px);
+    color:var(--rojo);
+    text-shadow:0 0 18px rgba(255,111,145,.45);
+    animation:aparecer 1.4s ease forwards;
+    opacity:0;
+    letter-spacing:.5px;
+  }
+
+  .subtitulo{
+    margin-top:14px;
+    font-size:clamp(15px, 3vw, 19px);
+    color:var(--texto);
+    opacity:0;
+    animation:aparecer 1.4s ease forwards;
+    animation-delay:.4s;
+    font-style:italic;
+  }
+
+  @keyframes aparecer{
+    from{ opacity:0; transform:translateY(18px); }
+    to{ opacity:1; transform:translateY(0); }
+  }
+
+  .nombre-especial{
+    color:var(--rosa-fuerte);
+    font-weight:600;
+  }
+
+  /* corazón decorativo bajo el título */
+  .separador-corazon{
+    font-size:26px;
+    margin:22px 0 10px;
+    color:var(--rosa-fuerte);
+    animation:latido 1.6s ease-in-out infinite;
+  }
+
+  @keyframes latido{
+    0%,100%{ transform:scale(1); }
+    50%{ transform:scale(1.25); }
+  }
+
+  /* ---------- TARJETAS ---------- */
+  .tarjetas{
+    margin-top:36px;
+    display:flex;
+    flex-wrap:wrap;
+    gap:26px;
+    justify-content:center;
+    width:100%;
+    opacity:0;
+    animation:aparecer 1.4s ease forwards;
+    animation-delay:.8s;
+  }
+
+  .tarjeta{
+    position:relative;
+    width:200px;
+    min-height:190px;
+    background:rgba(255,255,255,.35);
+    border:1px solid rgba(255,255,255,.6);
+    backdrop-filter:blur(12px);
+    -webkit-backdrop-filter:blur(12px);
+    border-radius:22px;
+    padding:26px 18px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:12px;
+    cursor:pointer;
+    box-shadow:0 8px 32px rgba(230,57,80,.15);
+    transition:transform .35s ease, box-shadow .35s ease, background .35s ease;
+    overflow:hidden;
+  }
+
+  .tarjeta::before{
+    content:"";
+    position:absolute;
+    top:-60%;
+    left:-60%;
+    width:220%;
+    height:220%;
+    background:radial-gradient(circle, rgba(255,255,255,.55) 0%, rgba(255,255,255,0) 60%);
+    transform:rotate(0deg);
+    transition:opacity .4s ease;
+    opacity:0;
+    pointer-events:none;
+  }
+
+  .tarjeta:hover{
+    transform:translateY(-10px) scale(1.045);
+    box-shadow:0 16px 40px rgba(230,57,80,.28);
+    background:rgba(255,255,255,.55);
+  }
+
+  .tarjeta:hover::before{
+    opacity:1;
+    animation:brillo-giro 2.4s linear infinite;
+  }
+
+  @keyframes brillo-giro{
+    from{ transform:rotate(0deg); }
+    to{ transform:rotate(360deg); }
+  }
+
+  .tarjeta .icono{
+    font-size:44px;
+    transition:transform .35s ease;
+  }
+
+  .tarjeta:hover .icono{
+    transform:scale(1.18) rotate(-4deg);
+  }
+
+  /* zoom especial para la tarjeta de imagen */
+  #tarjeta-imagen:hover .icono{
+    transform:scale(1.3);
+  }
+
+  .tarjeta .texto-tarjeta{
+    font-size:15px;
+    font-weight:600;
+    color:var(--texto);
+  }
+
+  /* ---------- FRASES ROMÁNTICAS FLOTANTES ---------- */
+  .frase-flotante{
+    position:fixed;
+    font-size:14px;
+    color:var(--rosa-fuerte);
+    opacity:0;
+    font-style:italic;
+    pointer-events:none;
+    z-index:1;
+    text-shadow:0 0 8px rgba(255,255,255,.8);
+    animation:frase-anim 8s ease-in-out forwards;
+  }
+
+  @keyframes frase-anim{
+    0%{ opacity:0; transform:translateY(10px) scale(.9); }
+    15%{ opacity:.85; transform:translateY(0) scale(1); }
+    85%{ opacity:.85; }
+    100%{ opacity:0; transform:translateY(-10px) scale(.95); }
+  }
+
+  /* ---------- CONTADOR DE TIEMPO JUNTOS ---------- */
+  .contador-caja{
+    margin-top:56px;
+    background:rgba(255,255,255,.4);
+    border:1px solid rgba(255,255,255,.6);
+    backdrop-filter:blur(10px);
+    border-radius:20px;
+    padding:22px 28px;
+    box-shadow:0 8px 26px rgba(230,57,80,.12);
+    opacity:0;
+    animation:aparecer 1.4s ease forwards;
+    animation-delay:1.1s;
+  }
+
+  .contador-titulo{
+    font-size:14px;
+    letter-spacing:1px;
+    text-transform:uppercase;
+    color:var(--rojo);
+    margin-bottom:10px;
+  }
+
+  .contador-numeros{
+    display:flex;
+    gap:16px;
+    flex-wrap:wrap;
+    justify-content:center;
+  }
+
+  .contador-item{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    min-width:56px;
+  }
+
+  .contador-item span.numero{
+    font-size:22px;
+    font-weight:700;
+    color:var(--rosa-fuerte);
+  }
+
+  .contador-item span.etiqueta{
+    font-size:11px;
+    color:var(--texto);
+    opacity:.8;
+  }
+
+  /* ---------- CORAZÓN GRANDE FINAL ---------- */
+  .corazon-final{
+    margin-top:60px;
+    font-size:70px;
+    color:var(--rosa-fuerte);
+    animation:latido 1.5s ease-in-out infinite;
+    text-shadow:0 0 30px rgba(255,111,145,.5);
+    opacity:0;
+    animation:aparecer 1.4s ease forwards, latido 1.5s ease-in-out infinite;
+    animation-delay:1.3s, 1.3s;
+  }
+
+  .pie-frase{
+    margin-top:14px;
+    font-size:14px;
+    color:var(--texto);
+    opacity:.7;
+  }
+
+  /* ---------- CARTA ---------- */
+  .overlay-carta{
+    position:fixed;
+    inset:0;
+    background:rgba(80,20,35,.45);
+    backdrop-filter:blur(6px);
+    display:none;
+    align-items:center;
+    justify-content:center;
+    z-index:50;
+    padding:20px;
+  }
+
+  .overlay-carta.activo{
+    display:flex;
+    animation:aparecer-overlay .4s ease forwards;
+  }
+
+  @keyframes aparecer-overlay{
+    from{ opacity:0; }
+    to{ opacity:1; }
+  }
+
+  .carta-contenedor{
+    position:relative;
+    max-width:480px;
+    width:100%;
+    background:linear-gradient(160deg, #fffaf9, #fff0f4);
+    border-radius:18px;
+    padding:34px 30px 30px;
+    box-shadow:0 20px 60px rgba(0,0,0,.35);
+    transform:scale(.85) translateY(30px);
+    opacity:0;
+    animation:carta-entrada .55s cubic-bezier(.22,1,.36,1) forwards;
+    max-height:85vh;
+    overflow-y:auto;
+  }
+
+  @keyframes carta-entrada{
+    to{ transform:scale(1) translateY(0); opacity:1; }
+  }
+
+  .carta-encabezado{
+    font-family:'Georgia', serif;
+    font-size:20px;
+    color:var(--rojo);
+    margin-bottom:16px;
+  }
+
+  .carta-texto{
+    font-size:15px;
+    line-height:1.7;
+    color:var(--texto);
+    text-align:left;
+    white-space:pre-line;
+  }
+
+  .carta-firma{
+    margin-top:18px;
+    text-align:right;
+    font-style:italic;
+    color:var(--rosa-fuerte);
+    font-weight:600;
+  }
+
+  .btn-cerrar-carta{
+    margin-top:24px;
+    background:var(--rosa-fuerte);
+    color:#fff;
+    border:none;
+    padding:11px 26px;
+    border-radius:30px;
+    font-size:14px;
+    cursor:pointer;
+    transition:background .3s ease, transform .3s ease;
+  }
+
+  .btn-cerrar-carta:hover{
+    background:var(--rojo);
+    transform:translateY(-2px);
+  }
+
+  .corazon-mini{
+    position:absolute;
+    font-size:16px;
+    color:var(--rosa-fuerte);
+    opacity:0;
+    pointer-events:none;
+    animation:mini-corazon 1.8s ease-out forwards;
+  }
+
+  @keyframes mini-corazon{
+    0%{ opacity:0; transform:translateY(0) scale(.4); }
+    20%{ opacity:1; }
+    100%{ opacity:0; transform:translateY(-70px) scale(1.1); }
+  }
+
+  /* corazón que aparece al hacer click en la página */
+  .click-corazon{
+    position:fixed;
+    font-size:18px;
+    color:var(--rosa-fuerte);
+    pointer-events:none;
+    z-index:80;
+    animation:click-anim 1s ease-out forwards;
+  }
+
+  @keyframes click-anim{
+    0%{ opacity:1; transform:translateY(0) scale(1); }
+    100%{ opacity:0; transform:translateY(-60px) scale(1.4); }
+  }
+
+  @media (max-width:520px){
+    .tarjetas{ flex-direction:column; align-items:center; }
+    .tarjeta{ width:80%; max-width:260px; }
+    .contador-numeros{ gap:10px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= FONDO DECORATIVO (se llena vía JS) ================= -->
+<div id="fondo-decorativo"></div>
+
+<div class="contenido">
+  <h1 class="titulo-principal">Para alguien muy especial ❤️</h1>
+  <p class="subtitulo">Hice este pequeño rincón especialmente para ti<span class="nombre-especial" id="texto-nombre"></span>...</p>
+  <div class="separador-corazon">❤</div>
+
+  <!-- ================= TARJETAS ================= -->
+  <div class="tarjetas">
+    <div class="tarjeta" id="tarjeta-musica">
+      <div class="icono">🎵</div>
+      <div class="texto-tarjeta">Nuestra canción</div>
+    </div>
+
+    <div class="tarjeta" id="tarjeta-carta">
+      <div class="icono">💌</div>
+      <div class="texto-tarjeta">Una carta para ti</div>
+    </div>
+
+    <div class="tarjeta" id="tarjeta-imagen">
+      <div class="icono">🖼️</div>
+      <div class="texto-tarjeta">Un recuerdo especial</div>
+    </div>
+  </div>
+
+  <!-- ================= CONTADOR DE TIEMPO JUNTOS ================= -->
+  <div class="contador-caja" id="caja-contador">
+    <div class="contador-titulo">Tiempo juntos</div>
+    <div class="contador-numeros">
+      <div class="contador-item"><span class="numero" id="num-dias">0</span><span class="etiqueta">días</span></div>
+      <div class="contador-item"><span class="numero" id="num-horas">0</span><span class="etiqueta">horas</span></div>
+      <div class="contador-item"><span class="numero" id="num-min">0</span><span class="etiqueta">min</span></div>
+      <div class="contador-item"><span class="numero" id="num-seg">0</span><span class="etiqueta">seg</span></div>
+    </div>
+  </div>
+
+  <div class="corazon-final">❤</div>
+  <p class="pie-frase">Siempre tú ✨</p>
+</div>
+
+<!-- ================= MODAL DE LA CARTA ================= -->
+<div class="overlay-carta" id="overlay-carta">
+  <div class="carta-contenedor" id="carta-contenedor">
+    <div class="carta-encabezado">Para ti, mi persona especial...</div>
+    <div class="carta-texto" id="texto-carta"></div>
+    <div class="carta-firma">Con todo mi cariño.</div>
+    <button class="btn-cerrar-carta" id="btn-cerrar-carta">Cerrar carta</button>
+  </div>
+</div>
+
+<script>
+/* ================= PERSONALIZACIÓN =================
+   Cambia aquí los datos para personalizar la página.
+   No es necesario tocar el resto del código.
+=================================================== */
+
+// Nombre de la persona especial (déjalo vacío "" si prefieres no mostrar nombre)
+const NOMBRE_PERSONA = "Mi Niña hermosa";
+
+// Enlace de YouTube de "su" canción (usa el enlace normal de YouTube)
+const LINK_YOUTUBE = "https://www.youtube.com/watch?v=K1OM3q2BMxcs";
+
+// Enlace de Pinterest con el recuerdo/imagen especial
+const LINK_PINTEREST = "https://pin.it/5pZDo3uDT";
+
+// Fecha especial desde la que se cuenta el tiempo juntos (año, mes, día, hora, minuto)
+// OJO: el mes va de 0 a 11 (0 = enero, 11 = diciembre)
+const FECHA_ESPECIAL = new Date(2026, 8, 10, 8, 0); // 1 de enero de 2023
+
+// Texto de la carta de amor (usa \n para saltos de línea)
+const TEXTO_CARTA =
+`Para ti, mi niña de mis ojoos...
+
+Desde que llegaste a mi vida todo se torno de una manera que nunca habría podido soñar y menos imaginar. Cada minuto a tu lado se convierte en un recuerdo que deseo y anhelo guardar para toda todititita mi vida.
+
+Gracias por tu forma de ser, de amar y de soñar, por tu increiible sonrisa, por hacerme sentir el niño más feliz y amado del mundo incluso en los días difíciles. Junto a ti todo es más hermoso y alegre, más tranquilo, más feliz, más nuestro.
+
+Quiero seguir a tu lado tejiendo esta historia, sumando sonrisas y risas, besotototes y abrazos, hoy, mañana y siempre.
+
+Te amooooo mutititisisimoo.`;
+
+// Frases románticas que aparecerán flotando por la pantalla
+const FRASES_ROMANTICAS = [
+  "Te amoooo mi Cielo ❤️",
+  "Eres mi momento más hermoso y especial de mi día",
+  "Movería mar y Cielo solo por verte",
+  "Tus locuraaas vaan con mis locuraaas",
+  "Tengoo que proteger lo único que le da sentido a mi vida, esa eres tú",
+  "Siempre tú y tus ojitos en mi cabeza✨",
+  "Tu me volviste digno",
+  "Te elegiría una y 3 millones de veces"
+];
+
+/* ================= FIN DE PERSONALIZACIÓN ================= */
+
+
+document.addEventListener("DOMContentLoaded", () => {
+
+  // Mostrar nombre si fue configurado
+  if(NOMBRE_PERSONA && NOMBRE_PERSONA.trim() !== ""){
+    document.getElementById("texto-nombre").textContent = ", " + NOMBRE_PERSONA;
+  }
+
+  // Cargar texto de la carta
+  document.getElementById("texto-carta").textContent = TEXTO_CARTA;
+
+  crearFondoDecorativo();
+  iniciarFrasesFlotantes();
+  iniciarContador();
+  configurarTarjetas();
+  configurarCarta();
+  configurarClicksCorazon();
+});
+
+/* ---------- FONDO: estrellas y corazones flotantes ---------- */
+function crearFondoDecorativo(){
+  const contenedor = document.getElementById("fondo-decorativo");
+
+  // Estrellas / destellos
+  const CANTIDAD_ESTRELLAS = 35;
+  for(let i = 0; i < CANTIDAD_ESTRELLAS; i++){
+    const estrella = document.createElement("div");
+    estrella.className = "estrella";
+    const tam = Math.random() * 3 + 1.5;
+    estrella.style.width = tam + "px";
+    estrella.style.height = tam + "px";
+    estrella.style.left = Math.random() * 100 + "vw";
+    estrella.style.top = Math.random() * 100 + "vh";
+    estrella.style.animationDelay = (Math.random() * 3) + "s";
+    contenedor.appendChild(estrella);
+  }
+
+  // Corazones flotantes de fondo
+  const CANTIDAD_CORAZONES = 14;
+  const simbolos = ["❤","💕","💗","♡"];
+  for(let i = 0; i < CANTIDAD_CORAZONES; i++){
+    const corazon = document.createElement("div");
+    corazon.className = "corazon-flotante";
+    corazon.textContent = simbolos[Math.floor(Math.random() * simbolos.length)];
+    corazon.style.left = Math.random() * 100 + "vw";
+    const duracion = Math.random() * 10 + 10;
+    corazon.style.animationDuration = duracion + "s";
+    corazon.style.animationDelay = (Math.random() * 12) + "s";
+    corazon.style.fontSize = (Math.random() * 14 + 14) + "px";
+    contenedor.appendChild(corazon);
+  }
+}
+
+/* ---------- FRASES ROMÁNTICAS FLOTANTES ---------- */
+function iniciarFrasesFlotantes(){
+  function mostrarFrase(){
+    const frase = document.createElement("div");
+    frase.className = "frase-flotante";
+    frase.textContent = FRASES_ROMANTICAS[Math.floor(Math.random() * FRASES_ROMANTICAS.length)];
+    frase.style.left = (Math.random() * 70 + 5) + "vw";
+    frase.style.top = (Math.random() * 70 + 10) + "vh";
+    document.body.appendChild(frase);
+    setTimeout(() => frase.remove(), 8200);
+  }
+  mostrarFrase();
+  setInterval(mostrarFrase, 3400);
+}
+
+/* ---------- CONTADOR DE TIEMPO JUNTOS ---------- */
+function iniciarContador(){
+  const elDias = document.getElementById("num-dias");
+  const elHoras = document.getElementById("num-horas");
+  const elMin = document.getElementById("num-min");
+  const elSeg = document.getElementById("num-seg");
+
+  function actualizar(){
+    const ahora = new Date();
+    let diferencia = ahora - FECHA_ESPECIAL;
+    if(diferencia < 0) diferencia = 0;
+
+    const dias = Math.floor(diferencia / (1000 * 60 * 60 * 24));
+    const horas = Math.floor((diferencia / (1000 * 60 * 60)) % 24);
+    const minutos = Math.floor((diferencia / (1000 * 60)) % 60);
+    const segundos = Math.floor((diferencia / 1000) % 60);
+
+    elDias.textContent = dias;
+    elHoras.textContent = horas;
+    elMin.textContent = minutos;
+    elSeg.textContent = segundos;
+  }
+
+  actualizar();
+  setInterval(actualizar, 1000);
+}
+
+/* ---------- INTERACCIÓN DE LAS TARJETAS ---------- */
+function configurarTarjetas(){
+  // Tarjeta de música -> abre el link de YouTube
+  document.getElementById("tarjeta-musica").addEventListener("click", () => {
+    window.open(LINK_YOUTUBE, "_blank");
+  });
+
+  // Tarjeta de imagen -> abre el link de Pinterest
+  document.getElementById("tarjeta-imagen").addEventListener("click", () => {
+    window.open(LINK_PINTEREST, "_blank");
+  });
+
+  // Tarjeta de carta -> abre el modal de la carta (se configura aparte)
+  document.getElementById("tarjeta-carta").addEventListener("click", () => {
+    abrirCarta();
+  });
+}
+
+/* ---------- MODAL DE LA CARTA ---------- */
+function configurarCarta(){
+  document.getElementById("btn-cerrar-carta").addEventListener("click", cerrarCarta);
+
+  // Cerrar si se hace click fuera de la carta
+  document.getElementById("overlay-carta").addEventListener("click", (e) => {
+    if(e.target.id === "overlay-carta"){
+      cerrarCarta();
+    }
+  });
+}
+
+function abrirCarta(){
+  const overlay = document.getElementById("overlay-carta");
+  overlay.classList.add("activo");
+  generarCorazonesAlrededorDeCarta();
+}
+
+function cerrarCarta(){
+  document.getElementById("overlay-carta").classList.remove("activo");
+}
+
+function generarCorazonesAlrededorDeCarta(){
+  const contenedor = document.getElementById("carta-contenedor");
+  const simbolos = ["❤","💕","💗"];
+  for(let i = 0; i < 10; i++){
+    setTimeout(() => {
+      const mini = document.createElement("div");
+      mini.className = "corazon-mini";
+      mini.textContent = simbolos[Math.floor(Math.random() * simbolos.length)];
+      mini.style.left = Math.random() * 90 + "%";
+      mini.style.top = Math.random() * 80 + "%";
+      contenedor.appendChild(mini);
+      setTimeout(() => mini.remove(), 1900);
+    }, i * 150);
+  }
+}
+
+/* ---------- CORAZONES AL HACER CLICK EN CUALQUIER PARTE ---------- */
+function configurarClicksCorazon(){
+  document.addEventListener("click", (e) => {
+    // Evitar que se generen corazones extra al hacer click dentro de la carta
+    if(e.target.closest(".carta-contenedor") || e.target.closest(".tarjeta")) return;
+
+    const corazon = document.createElement("div");
+    corazon.className = "click-corazon";
+    corazon.textContent = "❤";
+    corazon.style.left = e.clientX + "px";
+    corazon.style.top = e.clientY + "px";
+    document.body.appendChild(corazon);
+    setTimeout(() => corazon.remove(), 1000);
+  });
+}
+</script>
+
+</body>
+</html>
